@@ -7,7 +7,7 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "playwright test",
+    "pwtest": "playwright test",
     "test:ui": "playwright test --ui",
     "test:headed": "playwright test --headed",
     "test:auth": "playwright test tests/auth",
