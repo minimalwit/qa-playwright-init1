@@ -1,0 +1,122 @@
+SauceDemo Test Requirements
+
+Draft for software testing · December 26, 2026
+
+Scope and test data
+
+These requirements cover the web app at saucedemo.com. They are not official specifications. They are based on general knowledge of the app, so check exact messages, prices and behavior on the live site. Priority: H high, M medium, L low.
+
+The password for all test users is secret_sauce.
+
+| User | Use it to test |
+| standard_user | Normal behavior (your baseline) |
+| locked_out_user | Blocked login |
+| problem_user | Functional and image defects |
+| performance_glitch_user | Slow responses |
+| error_user | Errors during user actions |
+| visual_user | Layout and visual defects |
+
+Login
+
+| ID | Requirement | Priority |
+| LOG-01 | A valid username and password open the Products page | H |
+| LOG-02 | An empty username shows “Username is required” | H |
+| LOG-03 | An empty password shows “Password is required” | H |
+| LOG-04 | A wrong username or password shows an error that does not say which one is wrong | H |
+| LOG-05 | locked_out_user cannot log in and sees a locked-out message | H |
+| LOG-06 | The password is masked | H |
+| LOG-07 | The error message can be closed | L |
+| LOG-08 | The Enter key submits the form | M |
+| LOG-09 | Username and password are case-sensitive | M |
+| LOG-10 | Leading or trailing spaces do not give access | M |
+| LOG-11 | Very long text and special characters are handled without a crash | M |
+
+Products list and product details
+
+| ID | Requirement | Priority |
+| PRD-01 | Six products are shown, each with image, name, description, price and button | H |
+| PRD-02 | Each image matches its product | H |
+| PRD-03 | Default sorting is Name (A to Z) | M |
+| PRD-04 | Sorting by name works in both directions | M |
+| PRD-05 | Sorting by price works in both directions, using numeric order | M |
+| PRD-06 | “Add to cart” changes to “Remove” and the cart count goes up by 1 | H |
+| PRD-07 | “Remove” changes back and the cart count goes down by 1 | H |
+| PRD-08 | Clicking a product name or image opens the correct details page | H |
+| PRD-09 | Name, description, price and image are the same on the list and details pages | H |
+| PRD-10 | Add and Remove work on the details page | H |
+| PRD-11 | “Back to products” returns to the list | M |
+| PRD-12 | An invalid product ID in the URL shows a clear “not found” result | L |
+
+Shopping cart
+
+| ID | Requirement | Priority |
+| CRT-01 | The cart icon opens the cart page | H |
+| CRT-02 | The cart shows the correct name, description, price and quantity for each item | H |
+| CRT-03 | Removing an item updates the list and the count | H |
+| CRT-04 | The cart keeps its items after page refresh and navigation | H |
+| CRT-05 | “Continue Shopping” returns to the Products page | M |
+| CRT-06 | “Checkout” opens the customer information page | H |
+| CRT-07 | Checkout is blocked when the cart is empty (the live app may fail this) | H |
+| CRT-08 | Cart contents after logout and login, or after switching users, follow an agreed rule. Confirm the expected result first | M |
+
+Checkout
+
+| ID | Requirement | Priority |
+| CHK-01 | First Name, Last Name and Zip/Postal Code are required, each with its own error | H |
+| CHK-02 | Each field keeps exactly what the user types | H |
+| CHK-03 | Fields reject invalid data, such as only spaces or symbols (the live app may fail this) | M |
+| CHK-04 | “Cancel” on the information page returns to the cart | M |
+| CHK-05 | The overview lists exactly the items in the cart | H |
+| CHK-06 | Payment and shipping information are shown | M |
+| CHK-07 | Item total equals the sum of item prices | H |
+| CHK-08 | Tax is calculated correctly and rounded to 2 decimals (the app appears to use 8%) | H |
+| CHK-09 | Total equals item total plus tax | H |
+| CHK-10 | “Cancel” on the overview returns to Products and keeps the cart | M |
+| CHK-11 | “Finish” shows the order confirmation and empties the cart | H |
+| CHK-12 | “Back Home” returns to the Products page | M |
+| CHK-13 | Using the browser Back button after Finish does not create or repeat an order | M |
+
+Menu and footer
+
+| ID | Requirement | Priority |
+| NAV-01 | The menu opens and closes | M |
+| NAV-02 | “All Items” opens the Products page | M |
+| NAV-03 | “About” opens the Sauce Labs website | L |
+| NAV-04 | “Logout” ends the session and shows the login page | H |
+| NAV-05 | “Reset App State” empties the cart and resets all buttons without a manual refresh | M |
+| NAV-06 | Social media links open the correct pages in a new tab | L |
+
+Security and session
+
+Test only with normal browser actions. Do not run load or attack tools against a site you do not have permission to test.
+
+| ID | Requirement | Priority |
+| SEC-01 | Protected page URLs cannot be opened without login | H |
+| SEC-02 | After logout, the Back button does not show protected pages | H |
+| SEC-03 | The session expires after the agreed time | M |
+| SEC-04 | Editing cookies or browser storage does not give unauthorized access | M |
+| SEC-05 | Script or SQL-like text in input fields is not executed | H |
+| SEC-06 | The password does not appear in the URL, cookies or browser storage | H |
+| SEC-07 | The site uses HTTPS | H |
+
+Non-functional requirements
+
+The numbers below are suggested targets. Agree on them with your team.
+
+| ID | Requirement | Priority |
+| NFR-01 | Pages load within 3 seconds on a normal connection | M |
+| NFR-02 | The app works on current Chrome, Firefox, Safari and Edge | H |
+| NFR-03 | The layout works on mobile, tablet and desktop, in portrait and landscape | H |
+| NFR-04 | Text, buttons and images are aligned, with no overlap or spelling errors | M |
+| NFR-05 | All actions can be done with the keyboard, with visible focus | M |
+| NFR-06 | Images, fields and buttons have labels for screen readers | M |
+| NFR-07 | Color contrast meets WCAG 2.2 level AA | M |
+| NFR-08 | Zoom at 200% does not hide content or controls | L |
+| NFR-09 | A lost network connection does not corrupt the cart | L |
+
+Suggested test order
+
+1. Run all H requirements with standard_user and record the results.
+2. Run M and L requirements.
+3. Repeat the main flow (login, add to cart, checkout) with the other users and log each difference as a defect.
+4. Repeat the main flow on other browsers and screen sizes.

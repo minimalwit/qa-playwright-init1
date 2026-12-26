@@ -1,0 +1,37 @@
+261226 folder structure - initial build before changed
+
+qa-playwright-init1/
+├── .github/
+│   └── workflows/
+│       └── playwright.yml
+├── .vscode/
+│   └── shortform-type.code-snippets
+├── e2e/
+│   └── example.spec.ts
+├── fixtures/
+│   └── test-fixtures.ts
+├── pages/
+│   ├── BasePage.ts
+│   ├── CartPage.ts
+│   └── LoginPage.ts
+├── test-data/
+│   ├── product.json
+│   └── users.json
+├── tests/
+│   ├── api/
+│   │   └── orders.api.spec.ts
+│   ├── auth/
+│   │   ├── auth.setup.ts
+│   │   └── login.spec.ts
+│   ├── checkout/
+│   │   └── cart.spec.ts
+│   └── example.spec.ts
+├── utils/
+│   └── env.ts
+├── .env.example
+├── .gitignore
+├── README.md
+├── package-lock.json
+├── package.json
+├── playwright.config.ts
+└── tsconfig.json
